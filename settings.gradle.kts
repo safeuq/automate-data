@@ -1,4 +1,4 @@
-rootProject.name = "automate-flow"
+rootProject.name = "automate-data"
 
 pluginManagement {
     repositories {

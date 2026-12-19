@@ -37,7 +37,7 @@ Evidence: decompiled with JADX 1.5.7 into decompiled/ (classes named below are J
 - Then subclass fields; 167 classes gate fields on version (`N <= version`).
 
 ## Schema extraction (tools/extract_schema.py → schema/types.json)
-- 577 registered object types; 527 extracted automatically from w0() readers (fields, encodings, min/max version), 50 need hand-written codecs (see notes/extract.log).
+- 577 registered object types; 527 extracted automatically from w0() readers (fields, encodings, min/max version), 50 need hand-written codecs (see docs/extract.log, git-ignored).
 - Reader helpers that are inlined: Decision.q (virtual hook), Decision.p(c, v) (onNegative from v), IntermittentDecision.y(c, v) (continuity from v), Action.o (onComplete from 26), IntentAction.r(c, v) (intent fields, flags from v).
 - Hand-written: 105 string template, 107/108/109 I3.b blobs, 132/133 list/dict literals, variadic functions (K3.a0 version gate 47), 28 array, 29 dictionary, Goto labels, plug-in blocks (plugin.w0), MotionGesture matrix, parcel-backed blocks (ShortcutStart Intent, C1552e0), legacy fix-ups (cameraId, notificationChannelId, ...).
 - Flow provider over adb: denied (needs com.llamalab.automate.permission.ACCESS_CONTENT_PROVIDER), so samples must be exported from the app.
@@ -63,7 +63,7 @@ Evidence: decompiled with JADX 1.5.7 into decompiled/ (classes named below are J
 - Goto: varint n + n Label objects + labelValue object.
 - VariablesGive.taker: object (VariablesTake). VariablesTake/Subroutine: object arrays via cVar.g → varint n + n objects.
 - MotionGesture: v>=46 object (m3.e gesture) else inline m3.d matrix (varint rows, varint cols, rows*cols f32); then string? name.
-- NotificationShow, NotificationPosted, Interact, ServiceStart, DictionaryPut, AppUsage, FeatureUsage, DisplayPowerModeSet, ShortcutDecision: version-dependent layouts with semantic migrations; see notes/manual-readers.txt.
+- NotificationShow, NotificationPosted, Interact, ServiceStart, DictionaryPut, AppUsage, FeatureUsage, DisplayPowerModeSet, ShortcutDecision: version-dependent layouts with semantic migrations; see docs/manual-readers.txt (private, git-ignored).
 - 1200/1216/1217/1223/1274/1275/1360/1419 are runtime task objects (extend automate.S), not blocks; not expected in exports.
 
 ## Validation (2026-12-19)
@@ -72,7 +72,7 @@ Evidence: decompiled with JADX 1.5.7 into decompiled/ (classes named below are J
 - Backup .bak = ZIP (META-INF/MANIFEST.MF, automate.db SQLite, logs/). flows.data holds each flow in its original version (not upgraded).
 - Not yet covered by samples: version 115 files, most block types.
 
-## Kotlin library (lib/, 2026-12-19)
+## Kotlin library (repository root, 2026-12-19)
 - KMP: jvm, js(node), macosArm64, iosArm64, iosSimulatorArm64, linuxX64. JVM tests 9/9 and JS tests 7/7 pass; native targets compile but native tests need full Xcode (only CommandLineTools installed, xcrun exit 72).
 - All 15 samples round-trip byte-exact through the Kotlin codec (jvmTest SamplesTest).
 - Extractor fixes found by the catalog test: nested-class w0 picked instead of the outer class (VariablesTake, DeviceKeepAwake, BluetoothScoSetState); `else` of `if (N > version)` now means v >= N.

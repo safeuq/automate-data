@@ -5,7 +5,7 @@
 - REA is set up but has no JADX/Ghidra provider (per REA-setup.md), so DEX decompilation may be thin. Installing JADX (`brew install jadx`) and registering it with REA is likely needed.
 
 ## Phase 1: Get inputs
-- Connect to the phone over wireless adb (`adb connect <phone>:5555`), then pull `com.llamalab.automate` with REA's `pull_adb_package` into `automate-flow/apk/`.
+- Connect to the phone over wireless adb (`adb connect <phone>:5555`), then pull `com.llamalab.automate` with REA's `pull_adb_package` into `apk/` (git-ignored).
 - Pull sample `.flo` exports from the same phone (`list_adb_directory` / `pull_adb_file`), and use it later to import flows the library writes.
 - Collect sample exports: a few `.flo` files, from an empty flow up to one using many block types, variables, comments and subroutines.
 - Make "diff pairs": export the same flow twice with one change (rename, move a block, change a field) to isolate each field's bytes.
@@ -24,7 +24,7 @@
 - Optional runtime check: Frida hook on the serializer to dump structured values while exporting.
 
 ## Phase 4: Kotlin library
-- Kotlin Multiplatform Gradle project in `automate-flow/lib` (decided), same style as kmp-jsoncanvas-obsidian; reads every format version, writes v115.
+- Kotlin Multiplatform Gradle project in the repository root (decided), same style as kmp-jsoncanvas-obsidian; reads every format version, writes v115.
 - Layers: low-level reader/writer (header, compression, primitives) → typed model (Flow, Block, Connection, Variable) → block-type registry with a generic fallback for unknown types so unknown data is preserved.
 - API: `Flo.read(bytes): Flow`, `Flo.write(flow): ByteArray`, plus a builder DSL for new flows.
 - Tests: round-trip every fixture byte-exact; golden tests for each decoded field; a flow written by the library imports cleanly into Automate on a device.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generate lib/src/commonMain/kotlin/automateflow/schema/Catalog.kt from schema/flo-schema.json.
+"""Generate src/commonMain/kotlin/automateflow/schema/Catalog.kt from schema/flo-schema.json.
 
-Usage: python3 -I tools/gen_kotlin.py schema/flo-schema.json lib/src/commonMain/kotlin/automateflow/schema/Catalog.kt
+Usage: python3 -I tools/gen_kotlin.py schema/flo-schema.json src/commonMain/kotlin/automateflow/schema/Catalog.kt
 """
 import json
 import re

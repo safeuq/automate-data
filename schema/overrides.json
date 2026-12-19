@@ -1,5 +1,5 @@
 {
-  "_doc": "Hand-written layouts merged over schema/types.json by tools/build_schema.py. For a type, 'replaceManual' replaces the contiguous span from its first to last unparsed step; 'fields' replaces the whole list; 'builtin' marks types the library codes by hand; 'notInFlows' marks runtime objects never found in exports. Evidence: notes/manual-readers.txt.",
+  "_doc": "Hand-written layouts merged over schema/types.json by tools/build_schema.py. For a type, 'replaceManual' replaces the contiguous span from its first to last unparsed step; 'fields' replaces the whole list; 'builtin' marks types the library codes by hand; 'notInFlows' marks runtime objects never found in exports. Evidence: docs/manual-readers.txt (private, git-ignored).",
   "renameFields": {
     "f16098X": "id",
     "f16099Y": "x",

@@ -7,7 +7,7 @@ import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Round-trips every .flo under ../samples (private flows; the test is skipped if absent). */
+/** Round-trips every .flo under samples/ (private flows; the test is skipped if absent). */
 class SamplesTest {
     private val samples: List<File> =
         System.getProperty("flo.samples")?.let { File(it) }?.takeIf { it.isDirectory }

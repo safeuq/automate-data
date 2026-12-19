@@ -28,7 +28,7 @@ kotlin {
     }
 }
 
-// Round-trip tests read the private sample flows from ../samples (never copied into the library).
+// Round-trip tests read the private sample flows from samples/ (git-ignored, never published).
 tasks.withType<Test>().configureEach {
-    systemProperty("flo.samples", rootDir.resolve("../samples").absolutePath)
+    systemProperty("flo.samples", rootDir.resolve("samples").absolutePath)
 }
