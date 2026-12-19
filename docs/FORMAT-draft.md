@@ -77,4 +77,4 @@ Evidence: decompiled with JADX 1.5.7 into decompiled/ (classes named below are J
 - All 15 samples round-trip byte-exact through the Kotlin codec (jvmTest SamplesTest).
 - Extractor fixes found by the catalog test: nested-class w0 picked instead of the outer class (VariablesTake, DeviceKeepAwake, BluetoothScoSetState); `else` of `if (N > version)` now means v >= N.
 - JADX code-duplication artifact in NotificationPosted.w0 fixed in overrides (dropMaxVersion 103).
-- Demo flow written by the library pushed to /sdcard/Download/automate-flow-demo.flo; import pending user confirmation on the device.
+- Device check: a flow built in code by the library (`flo demo`) imported successfully into Automate 1.54.0 on the phone (2026-12-19).

@@ -74,7 +74,7 @@ Details: [docs/FORMAT-draft.md](docs/FORMAT-draft.md).
 
 ## Status and limits
 
-- Verified: 15 real flows, format versions 3–115, read and re-written byte-identical (Python reference and Kotlin).
+- Verified: 15 real flows, format versions 3–115, read and re-written byte-identical (Python reference and Kotlin), and a flow built in code imports into Automate 1.54.0.
 - Most of the ~430 block types are covered by the extracted schema but not yet by sample files.
 - `Flo.write(flow, version)` with a different version only adds and drops fields; the app's value migrations of old
   fields (listed as `migrations` in the schema) are not ported yet.
