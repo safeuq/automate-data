@@ -1,0 +1,254 @@
+{
+  "_doc": "Hand-written layouts merged over schema/types.json by tools/build_schema.py. For a type, 'replaceManual' replaces the contiguous span from its first to last unparsed step; 'fields' replaces the whole list; 'builtin' marks types the library codes by hand; 'notInFlows' marks runtime objects never found in exports. Evidence: notes/manual-readers.txt.",
+  "renameFields": {
+    "f16098X": "id",
+    "f16099Y": "x",
+    "f16100Z": "y"
+  },
+  "types": {
+    "105": {
+      "builtin": "StringTemplate"
+    },
+    "107": {
+      "builtin": "BigIntLiteral"
+    },
+    "108": {
+      "builtin": "BigIntLiteral"
+    },
+    "109": {
+      "builtin": "BigIntLiteral"
+    },
+    "132": {
+      "builtin": "ArrayLiteral"
+    },
+    "133": {
+      "builtin": "DictionaryLiteral"
+    },
+    "323": {
+      "builtin": "VariadicFunction"
+    },
+    "326": {
+      "builtin": "VariadicFunction"
+    },
+    "368": {
+      "builtin": "VariadicFunction"
+    },
+    "369": {
+      "builtin": "VariadicFunction"
+    },
+    "391": {
+      "builtin": "VariadicFunction"
+    },
+    "397": {
+      "builtin": "VariadicFunction"
+    },
+    "352": {
+      "builtin": "UrlDecode"
+    },
+    "28": {
+      "builtin": "ArrayValue"
+    },
+    "29": {
+      "builtin": "DictionaryValue"
+    },
+    "39": {
+      "builtin": "FloatMatrix"
+    },
+    "1275": {
+      "notInFlows": true
+    },
+    "1360": {
+      "notInFlows": true
+    },
+    "1419": {
+      "notInFlows": true
+    },
+    "1055": {
+      "replaceManual": [
+        {
+          "op": "read",
+          "field": "legacyType",
+          "enc": "conversionType",
+          "maxVersion": 79,
+          "note": "v<79: ConversionType ordinal; migrated to type = StringLiteral(name)"
+        }
+      ]
+    },
+    "1104": {
+      "replaceManual": [
+        {
+          "op": "read",
+          "field": "plugin",
+          "enc": "pluginConfig"
+        }
+      ]
+    },
+    "1105": {
+      "replaceManual": [
+        {
+          "op": "read",
+          "field": "plugin",
+          "enc": "pluginConfig"
+        }
+      ]
+    },
+    "1106": {
+      "replaceManual": [
+        {
+          "op": "read",
+          "field": "plugin",
+          "enc": "pluginSettingConfig"
+        }
+      ]
+    },
+    "1158": {
+      "replaceManual": [
+        {
+          "op": "read",
+          "field": "foreground",
+          "enc": "object",
+          "minVersion": 93,
+          "note": "v<93: foreground = 1 if flags has FLAG_ACTIVITY_NEW_TASK (0x10000000)"
+        }
+      ]
+    },
+    "1220": {
+      "replaceManual": [
+        {
+          "op": "read",
+          "field": "legacyGesture",
+          "enc": "floatMatrix",
+          "maxVersion": 46
+        }
+      ]
+    },
+    "1229": {
+      "replaceManual": [
+        {
+          "op": "read",
+          "field": "id",
+          "enc": "zlong"
+        },
+        {
+          "op": "read",
+          "field": "x",
+          "enc": "zint"
+        },
+        {
+          "op": "read",
+          "field": "y",
+          "enc": "zint"
+        },
+        {
+          "op": "read",
+          "field": "onPositive",
+          "enc": "object"
+        },
+        {
+          "op": "read",
+          "field": "onNegative",
+          "enc": "object"
+        },
+        {
+          "op": "read",
+          "field": "continuity",
+          "enc": "object",
+          "minVersion": 59
+        },
+        {
+          "op": "read",
+          "field": "action",
+          "enc": "object"
+        },
+        {
+          "op": "read",
+          "field": "argX",
+          "enc": "object"
+        },
+        {
+          "op": "read",
+          "field": "argY",
+          "enc": "object",
+          "minVersion": 94
+        },
+        {
+          "op": "read",
+          "field": "packageName",
+          "enc": "object",
+          "minVersion": 75
+        },
+        {
+          "op": "read",
+          "field": "displayId",
+          "enc": "object",
+          "minVersion": 105
+        },
+        {
+          "op": "read",
+          "field": "schema",
+          "enc": "object",
+          "minVersion": 105
+        },
+        {
+          "op": "read",
+          "field": "xpathExpression",
+          "enc": "object",
+          "minVersion": 90
+        },
+        {
+          "op": "read",
+          "field": "legacyClassName",
+          "enc": "object",
+          "maxVersion": 90
+        },
+        {
+          "op": "read",
+          "field": "legacyText",
+          "enc": "object",
+          "maxVersion": 90
+        },
+        {
+          "op": "read",
+          "field": "legacyViewId",
+          "enc": "object",
+          "maxVersion": 90,
+          "note": "v<90: the three legacy fields are compiled into an XPath string template"
+        },
+        {
+          "op": "read",
+          "field": "strict",
+          "enc": "object",
+          "minVersion": 115
+        },
+        {
+          "op": "read",
+          "field": "varContent",
+          "enc": "object",
+          "minVersion": 48
+        }
+      ]
+    },
+    "1287": {
+      "replaceManual": [
+        {
+          "op": "read",
+          "field": "labels",
+          "enc": "objectArray"
+        },
+        {
+          "op": "read",
+          "field": "labelValue",
+          "enc": "object"
+        }
+      ]
+    },
+    "1192": {
+      "dropMaxVersion": 103,
+      "note": "JADX 'Code duplicated': the v<103 branch shares the tail with the v>=103 path; layout is flagsExclude + tail once for every version"
+    },
+    "38": {
+      "builtin": "ByteMatrix",
+      "note": "m3.b: varint rows (>0), varint cols, rows*cols bytes"
+    }
+  }
+}

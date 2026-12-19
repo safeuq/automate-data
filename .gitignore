@@ -1,0 +1,20 @@
+# Private: the author's own flows, backups (database, variables, logs)
+samples/
+
+# Automate's APK and decompiled source are LlamaLab's code: never published
+apk/
+decompiled/
+notes/manual-readers.txt
+notes/jadx.log
+notes/extract.log
+
+# Build output
+lib/build/
+lib/.gradle/
+lib/.kotlin/
+lib/kotlin-js-store/
+.gradle/
+.idea/
+*.iml
+.DS_Store
+__pycache__/
